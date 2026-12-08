@@ -1,0 +1,22 @@
+using System;
+using System.Security.Cryptography;
+using System.Text;
+
+class Hash
+{
+    static void Main()
+    {
+        Console.Write("ข้อความ: ");
+        string input = Console.ReadLine() ?? "";
+
+        byte[] data = Encoding.UTF8.GetBytes(input);
+
+        byte[] hash = SHA256.HashData(data);
+
+        string result = Convert.ToHexString(hash);
+
+        Console.WriteLine();
+        Console.WriteLine("SHA-256:");
+        Console.WriteLine(result);
+    }
+}

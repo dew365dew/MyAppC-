@@ -1,0 +1,62 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        string folder = AppContext.BaseDirectory;
+        string? currentExe = Environment.ProcessPath;
+
+        Console.WriteLine("Folder:");
+        Console.WriteLine(folder);
+        Console.WriteLine();
+
+        foreach (string file in Directory.GetFiles(folder))
+        {
+            // ไม่เปิดตัวโปรแกรมเอง
+            if (string.Equals(
+                file,
+                currentExe,
+                StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            string extension = Path.GetExtension(file).ToLowerInvariant();
+
+            // เปิดเฉพาะไฟล์ที่ต้องการ
+            if (extension != ".pdf" &&
+                extension != ".png" &&
+                extension != ".jpg" &&
+                extension != ".jpeg" &&
+                extension != ".txt" &&
+                extension != ".docx")
+            {
+                continue;
+            }
+
+            Console.WriteLine("Opening: " + Path.GetFileName(file));
+
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = file,
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(
+                    "เปิดไม่ได้: " + Path.GetFileName(file));
+
+                Console.WriteLine(ex.Message);
+            }
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("เสร็จแล้ว");
+    }
+}
